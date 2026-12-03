@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Forge — Forge new words from two old ones</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">⚒ COMPOUND FORGE</div>
+    <div class="stat"><span class="label">TIME</span><span class="value" id="timer">3:00</span></div>
+    <div class="stat"><span class="label">SCORE</span><span class="value" id="score">0</span></div>
+    <div class="stat"><span class="label">COMBO</span><span class="value" id="combo">×1</span></div>
+    <div class="stat"><span class="label">FORGED</span><span class="value" id="forged-count">0 / 27</span></div>
+  </header>
+
+  <div id="order-banner"><span id="order-text">ORDER: Forge —</span><span id="order-bonus"></span></div>
+
+  <main id="play-area">
+    <section id="left">
+      <div id="forge">
+        <div class="slot" id="slot-a">?</div>
+        <div class="forge-op">+</div>
+        <div class="slot" id="slot-b">?</div>
+        <div class="forge-op">→</div>
+        <div class="result" id="forge-result">???</div>
+        <button type="button" id="forge-btn" disabled>FORGE</button>
+        <button type="button" id="clear-btn" disabled>CLEAR</button>
+      </div>
+      <p id="feedback" class="feedback feedback-info">Pick two word tiles to fuse them in the forge.</p>
+      <div id="tray" aria-label="Word tiles"></div>
+      <p id="tray-legend"><span class="dot dot-start"></span> starts a word &nbsp;·&nbsp; <span class="dot dot-end"></span> ends a word</p>
+    </section>
+    <aside id="right">
+      <h2>FORGED WORDS</h2>
+      <div id="forged-list"></div>
+      <p id="best-word">Best word: —</p>
+    </aside>
+  </main>
+
+  <footer id="controls-hint">Click two tiles to fuse · Keys 1–0, Q–P pick tiles · F forge · C clear · 27 compounds to discover</footer>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <h1>⚒ COMPOUND FORGE</h1>
+      <p class="tagline">Forge new words from two old ones.</p>
+      <p class="twist">The twist: every compound word is a <b>START</b> word + an <b>END</b> word. Fuse them in the forge and a brand-new word is born — <b>SUN + FLOWER = SUNFLOWER</b>.</p>
+      <ol class="rules">
+        <li>Click two word tiles (or press their keys) to load the forge.</li>
+        <li>Press <b>FORGE</b> (or <b>F</b>) — if the pair is a real compound word, it forges and scores.</li>
+        <li>Fill the <b>ORDER</b> for +25 pts and +10 seconds.</li>
+        <li>Chain forges without a fizzle to raise your combo, up to ×5.</li>
+        <li>Forge all <b>27 compounds</b> before the 3:00 clock runs out.</li>
+      </ol>
+      <p class="controls">Mouse: click tiles, FORGE, CLEAR · Keyboard: 1–0, Q–P pick tiles · F forge · C clear · Space start</p>
+      <p class="best-line" id="best-line"></p>
+      <button type="button" id="start-btn">START FORGING</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>TIME'S UP!</h1>
+      <p class="tagline">The forge cools. Here is what you made.</p>
+      <div class="results">
+        <div class="result-stat"><span class="label">SCORE</span><span class="value" id="end-score">0 pts</span></div>
+        <div class="result-stat"><span class="label">WORDS FORGED</span><span class="value" id="end-words">0 / 27</span></div>
+        <div class="result-stat"><span class="label">BEST WORD</span><span class="value" id="end-best">—</span></div>
+        <div class="result-stat"><span class="label">MAX COMBO</span><span class="value" id="end-combo">×1</span></div>
+        <div class="result-stat"><span class="label">ORDERS FILLED</span><span class="value" id="end-orders">0</span></div>
+      </div>
+      <div id="end-list" class="end-list"></div>
+      <p class="best-line" id="end-best-line"></p>
+      <button type="button" id="again-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
